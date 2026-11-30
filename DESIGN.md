@@ -1,10 +1,10 @@
-# DESIGN.md — vov.cat «Un dia de Lao Liu» rebuild (branch: dia-rebuild)
+# DESIGN.md — vov.cat «Un dia de Lao Liu» rebuild (branches: dia-rebuild, videos-separate)
 
 Concept in one sentence: **老六的一天 · Un dia de Lao Liu** — the white kitten's
 ordinary day, told as a warm cream-paper editorial: Japanese 見本 discipline
 (specimen-first, nothing decorative without a job) on a Swiss 12-column grid.
-A real browsable site — navbar, hero, day chapters, gallery, diary, contact,
-footer — not a single-screen novelty. The day itself (Matí → Migdia → Tarda →
+A real browsable site — navbar, hero, day chapters, gallery, videos, diary,
+contact, footer — not a single-screen novelty. The day itself (Matí → Migdia → Tarda →
 Nit) is the site's only ornament and its organising idea.
 
 Supersedes the SELENE (moon/space) design on this branch. The SELENE version is
@@ -65,18 +65,22 @@ Every text pairing ≥ 4.5:1. Hairlines are decorative and exempt.
 ## Layout & components
 
 - **Navbar**: slim, sticky, paper ground, hairline under. Wordmark left
-  («vov.cat · 老六的家»), links right: Inici · El dia · Galeria · Diari ·
-  Contacte. Active section in `--accent` (scrollspy). No hamburger — five
-  short links fit 390px.
+  («vov.cat · 老六的家»), links right: Inici · El dia · Galeria · Vídeos ·
+  Diari · Contacte. Active section in `--accent` (scrollspy). No hamburger —
+  six short links fit 390px (the row scrolls horizontally if needed).
 - **Hero**: masthead serif «La casa de Lao Liu» + «老六的家», hero portrait
   (tap = random real meow + paw stamp), one-line intro, two CTAs
   («Veure el dia» accent fill → #dia; «Escriu-nos» hairline outline → mailto).
   Status line (Ara mateix) and Mèu del dia quote as editorial marginalia.
 - **El dia**: four chapters (01 Matí · 02 Migdia · 03 Tarda · 04 Nit), each
   with its harvested title/text and its photos woven into the grid.
-- **Galeria**: all 24 items, filter chips per day part (Tots / Matí /
-  Migdia / Tarda / Nit), lightbox with bilingual caption + body, prev/next,
-  videos play in-lightbox with controls and sound.
+- **Galeria**: all 22 photos, filter chips per day part (Tots / Matí /
+  Migdia / Tarda / Nit), lightbox with bilingual caption + body, prev/next.
+  Photos only — the two videos live in their own section (below).
+- **Vídeos**: its own section between Galeria and Diari — the day's two
+  videos (bottle, Matí; phone, Nit) as large cards with native controls and
+  posters; both are portrait, so the media is height-constrained and centred
+  on black.
 - **Diari**: the three harvested diary entries as editorial quote cards.
 - **Contacte**: full-width CTA band, giant mailto.
 - **Footer** (footer.design pattern): link columns, a status line
