@@ -1,90 +1,111 @@
-# DESIGN.md — vov.cat «SELENE» rebuild (branch: selene-rebuild)
+# DESIGN.md — vov.cat «Un dia de Lao Liu» rebuild (branch: dia-rebuild)
 
-Concept in one sentence: **老六的登月之旅** — the white kitten's scroll-driven voyage
-from his home on Earth to the Moon and back, told in SELENE's cinematic language:
-dust that clears on scroll, six parallax layers, a trajectory that inks itself to
-384.400 km, a horizontal mission reel, and an Earthrise finale. Alignment: everything
-is centred on a single vertical journey axis; acts are separated by near-black pauses;
-nothing animates on a timer — all motion is scroll-scrubbed and reversible.
+Concept in one sentence: **老六的一天 · Un dia de Lao Liu** — the white kitten's
+ordinary day, told as a warm cream-paper editorial: Japanese 見本 discipline
+(specimen-first, nothing decorative without a job) on a Swiss 12-column grid.
+A real browsable site — navbar, hero, day chapters, gallery, diary, contact,
+footer — not a single-screen novelty. The day itself (Matí → Migdia → Tarda →
+Nit) is the site's only ornament and its organising idea.
 
-## Colour tokens (lunar)
+Supersedes the SELENE (moon/space) design on this branch. The SELENE version is
+preserved at git tag `selene-final`. No moon, no space, no orbit counters, no
+parallax theatre.
+
+## Colour tokens
 
 | Token | Value | Role |
 |---|---|---|
-| `--ink` | `#060809` | Deep night ink — page ground, act breaks |
-| `--ink-2` | `#0D1013` | Raised ground — caption blocks, lightbox |
-| `--moon` | `#ECEEF0` | Moon white — display type, primary text |
-| `--silver` | `#C9CDD2` | Moon silver — secondary text, hairlines, HUD |
-| `--dust` | `#969CA4` | Dust grey — body copy, captions, chips |
-| `--amber` | `#E8A33D` | Earthlight amber — THE warm accent: trajectory ink, counter numerals, stop markers, the rewind control. Used nowhere else. |
-| `--ice` | `#A8C4DE` | Ice tint — reel frame numbers only (SELENE's numeral voice) |
+| `--paper` | `#FAF5EC` | Page ground — warm cream paper |
+| `--paper-2` | `#F3EBDA` | Raised ground — chapter bands, cards, chip fills |
+| `--ink` | `#201A15` | Primary text, display type |
+| `--muted` | `#6E6257` | Secondary text, captions, metadata |
+| `--accent` | `#2F5D3A` | THE accent — deep leaf green. Links, active nav state, filter-chip active fill, CTA fill, focus rings, status dot. Used nowhere else. |
+| `--accent-deep` | `#274E31` | Accent pressed/hover state only |
+| `--line` | `#E3D9C6` | Hairlines — 1px borders instead of shadows, everywhere |
 
-The Earth in the finale is drawn as a photographic sphere (its own blues/greens) —
-it is a picture of home, not a UI colour, and it is the only place saturated colour
-appears outside the photographs themselves.
+Contrast (WCAG, computed programmatically at build time, all on `--paper`):
+ink 15.85:1 · muted 5.45:1 · accent 7.04:1 · paper-on-accent 7.04:1.
+Every text pairing ≥ 4.5:1. Hairlines are decorative and exempt.
 
-### Contrast (verified, WCAG ratios against `--ink #060809`)
-- `--moon` on ink: **17.3 : 1**
-- `--silver` on ink: **12.6 : 1**
-- `--ice` on ink: **11.1 : 1**
-- `--amber` on ink: **9.3 : 1**
-- `--dust` on ink: **7.3 : 1** (body copy floor — never used smaller than 15px under 7:1 elsewhere)
-- ink on `--moon` (inverse chips): **17.3 : 1**
-Every text/background pair on the page is ≥ 7 : 1, comfortably past the 4.5 : 1 line.
+### Deliberate exceptions (documented, not accidental)
+1. **Music player** — a standing user order outranks this system: the floating
+   player keeps its existing design verbatim (bottom-CENTRE dark pill, pulsing
+   `#ceff1c` round play button, «播放音乐» hint chip, progress + volume). It is
+   a preserved artefact, not part of the dia token system.
+2. **Day-arc progress bar** — the slim 3px bar at the very top fills as you
+   scroll, its gradient passing dawn → noon → dusk → night hues. Decoration
+   only: it never carries text, state, or controls.
+3. **Favicon** — the existing paw print in `#ceff1c` on black, kept as-is.
 
-## Type
-Three voices, matching SELENE's treatment:
-- **DISPLAY** — Baloo 2 (700), wide letterspacing (0.12–0.4em) for chapter titles,
-  the giant finale wordmark, reel titles. Baloo's rounded terminals keep the cat in
-  the room; the tracking gives it SELENE's mission-control posture.
-- **DATA** — ui-monospace / "SF Mono" / Menlo / Consolas stack (no webfont load):
-  distance counter, HUD readouts, frame numbers, chips. Data is always mono.
-- **BODY** — Nunito (400/600): all sentences, bilingual captions. Catalan first,
-  Chinese second — the site's established voice, unchanged.
-Type evolution note: the previous build used Baloo 2 + Nunito only. SELENE's language
-is unthinkable without its mono data voice (the counter IS the design), so a system
-mono stack joins as the third voice — system stack, zero added weight.
+## Typography
 
-## The ONE bold place
-**The Earthrise finale.** Everything before it is silver, dust and ink; the finale
-is where the Earth — full colour, glowing rim — rises over the horizon behind the
-giant sliding wordmark while the cat watches from the rocks. Colour, scale and
-motion budgets are all spent there. Everywhere else: quiet, grey, exact.
+- Display/headings: **Noto Serif SC** (Google Fonts), weights 600/900.
+  Display weight never exceeds 900 for Chinese serif legibility; Latin
+  display lines pair with the same face for a single voice.
+- Body/UI: **Noto Sans SC**, weights 400/500/700. No 700+ weights in sans UI
+  text except small bold labels; body is 400.
+- Type scale (Minor Third 1.2 from 16px): 13 · 14 · 16 (body) · 19 · 23 ·
+  28 · 34 · 41 · clamp display up to 76px for the hero masthead and the
+  footer wordmark (viewport-scaled).
+- Line height: body 1.75 (CJK editorial), headings 1.15. Letter spacing:
+  headings −0.01em; small caps labels +0.14em.
+- Bilingual rule: Catalan first, Chinese second, in the same line or the
+  line below in `--muted`. Never Chinese-only UI, never Catalan-only UI.
 
-## Motion language
-- Scroll-scrubbed only (GSAP ScrollTrigger + Lenis smoothing). No fade-up on enter,
-  no hover animations except the reel frame's slight lift and the moon cat's bounce.
-- Hero dust: veil scrubs off over the first ~90vh (blur 10px→0, brightness .72→1,
-  milky overlay .85→0, fog sinks +6vh).
-- Parallax depths (hero, back→front): stars 0 / nebula −2 / Moon −6 / far ridge −10 /
-  dust band −16 / plain −24 / near rocks −34 (yPercent over the pin); pointer parallax
-  on fine pointers only, multipliers 0.1→1.0 back-to-front.
-- Trajectory: SVG stroke inks with scroll; counter = round(progress × 384400),
-  formatted `384.400`; chapter cards settle from scale 1.16 → 1 (the NAÏADE landing).
-- Reel: pinned, lateral scrub, card 3:4, gap 28px, hairline progress.
-- Finale rewind: 2.2s smooth return with a brief blur/saturate ghost (the rewind smear).
+## Spacing & shape
 
-## Rules kept (blacklist)
-No purple/blue gradient wash (nebula is a desaturated grey smudge at 8% opacity),
-no glassmorphism, no SaaS card kits (reel photos are borderless; chapter cards are
-editorial blocks on ink-2, one per stop), no ALL-CAPS eyebrow on every section
-(eyebrows exist only where SELENE has them: hero lockup + chapter data lines),
-no scattered fade-ups, no emoji icons — line SVG only (crescent, speaker, paw,
-arrow), focus-visible outlines in amber.
+- Base unit 4px. Spacing steps: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96.
+- Max content width 1200px; Swiss 12-column grid, 24px gutters.
+- Section gap 96px desktop / 64px mobile.
+- Radius scale: 2 / 4 / 6 / 12 / 9999. Cards and images ≤ 12px. Chips and
+  the player are pills (9999).
+- Shadows: none for layout separation (hairlines do that job). Only the
+  preserved music player and the lightbox carry their own shadows.
 
-## Content law
-- All 19 gallery items keep their ORIGINAL Catalan + Chinese captions, verbatim
-  (verified by programmatic diff against main).
-- New writing is limited to chapter headings/connective lines in the same bilingual
-  voice, and is marked as new in the build notes.
-- Only contact on the site: rbiovv@gmail.com. No X/GitHub/social links, ever.
-- Media lives in ONE JS data array; hero/chapters/moon/reel/lightbox all reference
-  it by index — no data URI is ever duplicated.
+## Layout & components
 
-## Generated companion visuals (added 2026-11-26, user-supplied)
-Two AI-generated stills of the real Lao Liu (identity from his photos: grey head
-patch, pink nose, blue eyes) join the page as *想象图 · visualització*, each carrying
-a small honest label in mono type: `moon-hero.jpg` (touchdown — hero reveal +
-moon-surface panel, with `moon-ambient.mp4` as its living layer, desktop only) and
-`zero-gravity.jpg` (the orbit chapter). They are illustrations of the voyage; the
-19 real photographs remain the documentary record and keep their original captions.
+- **Navbar**: slim, sticky, paper ground, hairline under. Wordmark left
+  («vov.cat · 老六的家»), links right: Inici · El dia · Galeria · Diari ·
+  Contacte. Active section in `--accent` (scrollspy). No hamburger — five
+  short links fit 390px.
+- **Hero**: masthead serif «La casa de Lao Liu» + «老六的家», hero portrait
+  (tap = random real meow + paw stamp), one-line intro, two CTAs
+  («Veure el dia» accent fill → #dia; «Escriu-nos» hairline outline → mailto).
+  Status line (Ara mateix) and Mèu del dia quote as editorial marginalia.
+- **El dia**: four chapters (01 Matí · 02 Migdia · 03 Tarda · 04 Nit), each
+  with its harvested title/text and its photos woven into the grid.
+- **Galeria**: all 24 items, filter chips per day part (Tots / Matí /
+  Migdia / Tarda / Nit), lightbox with bilingual caption + body, prev/next,
+  videos play in-lightbox with controls and sound.
+- **Diari**: the three harvested diary entries as editorial quote cards.
+- **Contacte**: full-width CTA band, giant mailto.
+- **Footer** (footer.design pattern): link columns, a status line
+  («Estat: dormint com un tronc» + accent dot), then a giant «vov.cat»
+  wordmark across the bottom and the © line.
+
+## Motion
+
+- Scroll-driven only, reversible, nothing on timers. Reveal: opacity +
+  8px translate, 0.5s, staggered per chapter. No pointer parallax.
+- Day-arc bar width tracks scroll progress (rAF-throttled).
+- Paw-print stamp on hero portrait tap: ≤1s, non-blocking.
+- `prefers-reduced-motion`: all reveals and the stamp disabled.
+
+## Do / Don't
+
+DO: Catalan first everywhere · one accent only · hairlines instead of
+shadows · serif display + sans body · lazy-load every image below the fold ·
+keep the player's design byte-faithful.
+DON'T: no moon/space imagery or copy · no decorative gradients (the day-arc
+bar is the single documented exception) · no neon · no X/GitHub/social links
+(the only external link is `mailto:rbiovv@gmail.com`) · no invented facts
+about Lao Liu (sex/age stay «待主人补充») · no long intro — the page opens
+directly on the hero · no card radius above 12px.
+
+## Assets
+
+Photos are real files in `img/` (WebP ≤1600px + JPEG fallback), videos at
+repo root (`gallery-bottle.mp4`, `gallery-phone.mp4`), audio at repo root
+(`bgm.mp3`, `meow-0..4.mp3`). Nothing is inlined as data URIs any more.
+Moon assets (`moon-hero.jpg`, `zero-gravity.jpg`, `moon-ambient.mp4`,
+`bg.mp4`) stay in the repo for history but are referenced nowhere.
